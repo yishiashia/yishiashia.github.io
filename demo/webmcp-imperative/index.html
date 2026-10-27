@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>電影院訂票與選位系統 (WebMCP Imperative API Demo)</title>
     <!-- 引入 @mcp-b/global polyfill -->
-    <script src="https://unpkg.com/@mcp-b/global@latest/dist/index.iife.js"></script>
+    <script src="https://unpkg.com/@mcp-b/global@6.0.3/dist/index.iife.js"></script>
     <style>
         :root {
             --primary-color: #6366f1;
@@ -202,7 +202,7 @@
 
     <h1>🎟️ 電影院訂票選位系統</h1>
     <p style="text-align: center; color: #9ca3af; max-width: 600px; margin: 0 auto 2rem auto;">
-        此範例展示 <strong>WebMCP Imperative API</strong>。使用 JavaScript <code>navigator.modelContext.registerTool()</code>
+        此範例展示 <strong>WebMCP Imperative API</strong>。使用 JavaScript <code>document.modelContext.registerTool()</code>
         動態註冊工具，支援複雜的 JSON Schema 與非同步互動。
     </p>
 
@@ -391,13 +391,17 @@
         // --- 核心：WebMCP Imperative API 註冊 ---
 
         // 檢查瀏覽器是否支援 (或是否被 polyfill)
-        if (window.navigator && window.navigator.modelContext) {
+        // 規格已將入口移至 document.modelContext；navigator.modelContext 已 deprecated，僅作為舊版 Chrome 的 fallback
+        const modelContext = document.modelContext ?? navigator.modelContext;
+        if (modelContext) {
 
             const toolsToRegister = [
                 {
                     name: "getMovies",
                     description: "Get a list of movies currently showing and their available showtimes.",
                     inputSchema: { type: "object", properties: {} },
+                    // 只讀取資料、不改變任何狀態，Agent 可放心呼叫
+                    annotations: { readOnlyHint: true },
                     execute: async () => {
                         return { content: [{ type: "text", text: JSON.stringify(DB.movies) }] };
                     }
@@ -413,6 +417,7 @@
                         },
                         required: ["movieId", "showtime"]
                     },
+                    annotations: { readOnlyHint: true },
                     execute: async ({ movieId, showtime }) => {
                         const key = `${movieId}-${showtime}`;
                         const booked = DB.seats[key];
@@ -443,6 +448,8 @@
                         },
                         required: ["movieId", "showtime", "seats"]
                     },
+                    // 會產生實際後果 (訂票)，提示 Agent / 瀏覽器在執行前應請使用者確認
+                    annotations: { consequentialHint: true },
                     execute: async ({ movieId, showtime, seats }) => {
                         const key = `${movieId}-${showtime}`;
                         if (!DB.seats[key]) return { isError: true, content: [{ type: "text", text: "Invalid session." }] };
@@ -470,20 +477,24 @@
 
             // 註冊工具並顯示在 Inspector 內
             toolsToRegister.forEach(tool => {
-                window.navigator.modelContext.registerTool(tool);
+                // registerTool() 回傳 Promise，名稱重複或 schema 不合法時會 reject
+                modelContext.registerTool(tool).catch(err => {
+                    console.error(`registerTool(${tool.name}) failed:`, err);
+                });
 
                 const div = document.createElement('div');
                 div.style.marginBottom = '1.5rem';
                 div.innerHTML = `
           <div class="inspector-title">🔧 ${tool.name}</div>
           <div style="color: #94a3b8; margin-bottom: 0.5rem;">${tool.description}</div>
+          <div>Annotations: ${JSON.stringify(tool.annotations ?? {})}</div>
           <div>Schema: ${JSON.stringify(tool.inputSchema, null, 2).replace(/\n/g, '<br>&nbsp;&nbsp;')}</div>
         `;
                 elements.inspector.appendChild(div);
             });
 
         } else {
-            elements.inspector.innerHTML = '<span style="color:#ef4444">您的瀏覽器不支援 navigator.modelContext。請確認已載入 polyfill 或使用支援的瀏覽器並開啟 flag。</span>';
+            elements.inspector.innerHTML = '<span style="color:#ef4444">您的瀏覽器不支援 document.modelContext。請確認已載入 polyfill 或使用支援的瀏覽器並開啟 flag。</span>';
         }
 
 

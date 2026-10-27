@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>企業訂便當系統 (WebMCP Declarative API Demo)</title>
     <!-- 引入 @mcp-b/global polyfill 以便在不支援的環境中模擬 -->
-    <script src="https://cdn.jsdelivr.net/npm/@mcp-b/global@latest/dist/browser.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mcp-b/global@6.0.3/dist/index.iife.js"></script>
     <style>
         :root {
             --primary-color: #4a90e2;
@@ -132,23 +132,25 @@
 
     <div class="description">
         <p>這是一個展示 <strong>WebMCP Declarative API</strong> 的範例網頁。</p>
-        <p>下方的表單透過 HTML 屬性 <code>toolname="orderLunch"</code> 與 <code>tooldescription="..."</code>，將一個標準的網頁表單轉化為 AI
+        <p>下方的表單透過 HTML 屬性 <code>toolname="orderLunch"</code> 與 <code>tooldescription="..."</code>，並在各欄位加上 <code>toolparamdescription</code> 描述參數，將一個標準的網頁表單轉化為 AI
             Agent 可直接辨識與操作的工具。您可以使用人類方式手動填寫送出，或點擊「模擬 Agent 呼叫」觀察效果。</p>
     </div>
 
     <div class="card">
-        <!-- WebMCP Declarative API: 關鍵在於 toolname 和 tooldescription 屬性 -->
+        <!-- WebMCP Declarative API: 關鍵在於 toolname 和 tooldescription 屬性，各欄位以 toolparamdescription 描述參數 -->
         <form id="lunchForm" toolname="orderLunch"
             tooldescription="Submit a lunch order for an employee. Contains information like name, department, meal type, spicy preference, and notes.">
 
             <div class="form-group">
                 <label for="name">訂購人姓名 (Name)</label>
-                <input type="text" id="name" name="name" required placeholder="請輸入姓名">
+                <input type="text" id="name" name="name" required placeholder="請輸入姓名"
+                    toolparamdescription="Full name of the employee placing the order.">
             </div>
 
             <div class="form-group">
                 <label for="department">所屬部門 (Department)</label>
-                <select id="department" name="department" required>
+                <select id="department" name="department" required
+                    toolparamdescription="Department of the employee: hr, rd, sales, or marketing.">
                     <option value="">請選擇部門</option>
                     <option value="hr">人力資源部 (HR)</option>
                     <option value="rd">研發部 (R&D)</option>
@@ -159,7 +161,8 @@
 
             <div class="form-group">
                 <label for="meal_type">餐點種類 (Meal Type)</label>
-                <select id="meal_type" name="meal_type" required>
+                <select id="meal_type" name="meal_type" required
+                    toolparamdescription="Meal to order: pork_ribs, chicken_leg, fish, or vegetarian (lacto-ovo).">
                     <option value="">請選擇餐點</option>
                     <option value="pork_ribs">招牌排骨飯</option>
                     <option value="chicken_leg">香脆雞腿飯</option>
@@ -169,13 +172,15 @@
             </div>
 
             <div class="form-group checkbox-group">
-                <input type="checkbox" id="spicy" name="spicy" value="true">
+                <input type="checkbox" id="spicy" name="spicy" value="true"
+                    toolparamdescription="Whether to add chili. Check for spicy, leave unchecked for not spicy.">
                 <label for="spicy" style="margin: 0;">是否加辣？(Spicy)</label>
             </div>
 
             <div class="form-group">
                 <label for="notes">特殊需求 (Notes)</label>
-                <textarea id="notes" name="notes" rows="3" placeholder="例如：飯少、不要青椒..."></textarea>
+                <textarea id="notes" name="notes" rows="3" placeholder="例如：飯少、不要青椒..."
+                    toolparamdescription="Optional special requests, e.g. less rice or no green peppers."></textarea>
             </div>
 
             <button type="submit" id="humanSubmitBtn">🙋‍♂️ 一般提交表單</button>
