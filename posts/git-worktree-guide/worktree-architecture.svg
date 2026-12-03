@@ -53,7 +53,7 @@
 
     <rect class="box-git" x="528" y="138" width="340" height="58" rx="10"/>
     <text class="accent mono" x="698" y="163" text-anchor="middle" font-size="14" font-weight="700">my-app/.git/</text>
-    <text class="muted" x="698" y="183" text-anchor="middle" font-size="12">單一共用版本庫（fetch、commit 即時互通）</text>
+    <text class="muted" x="698" y="183" text-anchor="middle" font-size="12">共用 Git 物件與 refs；各 worktree 有獨立 HEAD / index</text>
 
     <!-- Branching arrows -->
     <line class="arrow" x1="698" y1="196" x2="698" y2="216"/>
@@ -90,5 +90,5 @@
     <text class="accent" x="848" y="333" text-anchor="middle" font-size="11" font-weight="700">同步開發 Feature B</text>
   </g>
 
-  <text class="muted" x="480" y="396" text-anchor="middle" font-size="12">新增的 worktree 內只會放一個指向主 .git 的檔案，不需要重新 clone，磁碟空間與同步成本都很低。</text>
+  <text class="muted" x="480" y="396" text-anchor="middle" font-size="12">Linked worktree 有獨立檔案與 .git 指向檔，但共用 Git 物件資料庫，無須重複 clone。</text>
 </svg>
