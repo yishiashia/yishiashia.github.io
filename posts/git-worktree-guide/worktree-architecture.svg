@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 416" role="img" aria-label="傳統單一工作目錄與 Git Worktree 架構比較：傳統方式同一時間只能停在一個 branch，Git Worktree 則共用同一份 .git 資料庫，並同時開啟多個獨立的 branch 工作目錄">
+  <defs>
+    <style>
+      .bg{fill:#f6f9fb;stroke:#e2e8f0;}
+      .panel{fill:#ffffff;stroke:#dbe4ec;}
+      .panel-accent{fill:#ffffff;stroke:#9fd8c7;stroke-width:1.5;}
+      .box{fill:#f8fafc;stroke:#cbd5e1;}
+      .box-git{fill:#eef8f5;stroke:#179f7c;stroke-width:1.5;}
+      .box-wt{fill:#ffffff;stroke:#dbe4ec;}
+      .pill{fill:#e6f6f1;}
+      .pill-muted{fill:#edf2f7;}
+      .ink{fill:#0b1728;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;}
+      .muted{fill:#64748b;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;}
+      .accent{fill:#128063;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;}
+      .warn{fill:#b45309;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;}
+      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}
+      .arrow{stroke:#179f7c;stroke-width:2;fill:none;}
+      .arrow-muted{stroke:#94a3b8;stroke-width:2;fill:none;}
+      .head{fill:#179f7c;}
+      .head-muted{fill:#94a3b8;}
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="959" height="415" rx="16"/>
+
+  <text class="ink" x="480" y="40" text-anchor="middle" font-size="21" font-weight="700">傳統單一工作目錄 vs. Git Worktree</text>
+  <text class="muted" x="480" y="64" text-anchor="middle" font-size="13">共用同一份 .git 資料庫，同時展開多個獨立的工作目錄並行開發</text>
+
+  <!-- Left Panel: Traditional -->
+  <g>
+    <rect class="panel" x="24" y="88" width="416" height="284" rx="14"/>
+    <text class="ink" x="232" y="118" text-anchor="middle" font-size="16" font-weight="700">傳統方式（單一工作目錄）</text>
+
+    <rect class="box" x="62" y="138" width="340" height="58" rx="10"/>
+    <text class="ink mono" x="232" y="163" text-anchor="middle" font-size="14" font-weight="700">.git/</text>
+    <text class="muted" x="232" y="183" text-anchor="middle" font-size="12">版本庫（commits、branches、refs）</text>
+
+    <line class="arrow-muted" x1="232" y1="196" x2="232" y2="230"/>
+    <polygon class="head-muted" points="232,237 227,229 237,229"/>
+
+    <rect class="box-wt" x="62" y="240" width="340" height="102" rx="10"/>
+    <text class="ink mono" x="232" y="266" text-anchor="middle" font-size="14" font-weight="700">my-app/</text>
+    <rect class="pill-muted" x="172" y="276" width="120" height="22" rx="11"/>
+    <text class="muted mono" x="232" y="291" text-anchor="middle" font-size="12">feat/auth</text>
+    <text class="warn" x="232" y="317" text-anchor="middle" font-size="12">同時間只能切換在單一 branch</text>
+    <text class="muted" x="232" y="334" text-anchor="middle" font-size="11.5">切任務需 stash / checkout，容易打斷既有進度與環境</text>
+  </g>
+
+  <!-- Right Panel: Git Worktree -->
+  <g>
+    <rect class="panel-accent" x="460" y="88" width="476" height="284" rx="14"/>
+    <text class="accent" x="698" y="118" text-anchor="middle" font-size="16" font-weight="700">Git Worktree（多工作目錄並行）</text>
+
+    <rect class="box-git" x="528" y="138" width="340" height="58" rx="10"/>
+    <text class="accent mono" x="698" y="163" text-anchor="middle" font-size="14" font-weight="700">my-app/.git/</text>
+    <text class="muted" x="698" y="183" text-anchor="middle" font-size="12">單一共用版本庫（fetch、commit 即時互通）</text>
+
+    <!-- Branching arrows -->
+    <line class="arrow" x1="698" y1="196" x2="698" y2="216"/>
+    <line class="arrow" x1="548" y1="216" x2="848" y2="216"/>
+    <line class="arrow" x1="548" y1="216" x2="548" y2="231"/>
+    <line class="arrow" x1="698" y1="216" x2="698" y2="231"/>
+    <line class="arrow" x1="848" y1="216" x2="848" y2="231"/>
+    <polygon class="head" points="548,238 543,230 553,230"/>
+    <polygon class="head" points="698,238 693,230 703,230"/>
+    <polygon class="head" points="848,238 843,230 853,230"/>
+
+    <!-- Worktree 1 -->
+    <rect class="box-wt" x="480" y="240" width="136" height="102" rx="10"/>
+    <text class="ink mono" x="548" y="266" text-anchor="middle" font-size="12.5" font-weight="700">my-app/</text>
+    <rect class="pill" x="506" y="276" width="84" height="22" rx="11"/>
+    <text class="accent mono" x="548" y="291" text-anchor="middle" font-size="11.5" font-weight="700">main</text>
+    <text class="muted" x="548" y="317" text-anchor="middle" font-size="11.5">主目錄</text>
+    <text class="muted" x="548" y="333" text-anchor="middle" font-size="11">維持乾淨基準</text>
+
+    <!-- Worktree 2 -->
+    <rect class="box-wt" x="630" y="240" width="136" height="102" rx="10"/>
+    <text class="ink mono" x="698" y="266" text-anchor="middle" font-size="12.5" font-weight="700">my-app-auth/</text>
+    <rect class="pill" x="650" y="276" width="96" height="22" rx="11"/>
+    <text class="accent mono" x="698" y="291" text-anchor="middle" font-size="11.5" font-weight="700">feat/auth</text>
+    <text class="muted" x="698" y="317" text-anchor="middle" font-size="11.5">獨立視窗 / 終端機 1</text>
+    <text class="accent" x="698" y="333" text-anchor="middle" font-size="11" font-weight="700">同步開發 Feature A</text>
+
+    <!-- Worktree 3 -->
+    <rect class="box-wt" x="780" y="240" width="136" height="102" rx="10"/>
+    <text class="ink mono" x="848" y="266" text-anchor="middle" font-size="12.5" font-weight="700">my-app-ui/</text>
+    <rect class="pill" x="802" y="276" width="92" height="22" rx="11"/>
+    <text class="accent mono" x="848" y="291" text-anchor="middle" font-size="11.5" font-weight="700">feat/ui</text>
+    <text class="muted" x="848" y="317" text-anchor="middle" font-size="11.5">獨立視窗 / 終端機 2</text>
+    <text class="accent" x="848" y="333" text-anchor="middle" font-size="11" font-weight="700">同步開發 Feature B</text>
+  </g>
+
+  <text class="muted" x="480" y="396" text-anchor="middle" font-size="12">新增的 worktree 內只會放一個指向主 .git 的檔案，不需要重新 clone，磁碟空間與同步成本都很低。</text>
+</svg>
